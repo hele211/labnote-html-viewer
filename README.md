@@ -29,6 +29,7 @@ Each page runs in a sandboxed frame without `allow-same-origin`.
 - It can run its own scripts, use the internet, show dialogs, offer a download and write to the clipboard when you click.
 - It can read the images, scripts and style sheets that its HTML names from its own folder and below, and could send them over the network. Open pages you trust.
 - `localStorage` is saved for each page in the plugin's `data.json`. Cookies are not available.
+- The viewer adds one short script of its own to the top of each page, so that links and `localStorage` work. It is the `pageBridge` function in `main.js`; nothing is downloaded.
 - Put CSS inside the page. Style sheets from other sites may be blocked.
 - Keyboard shortcuts and search may not work while the cursor is inside a page.
 

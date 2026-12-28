@@ -165,12 +165,16 @@ class HtmlView extends obsidian.FileView {
 		const doc = new DOMParser().parseFromString(source, 'text/html');
 		await this.inlineLocalFiles(doc, file);
 
+		// The viewer's own helper, pageBridge above, goes first in the page, for
+		// links and saved data. It is fixed code from this file, written into the
+		// text of the sandboxed page. Nothing is downloaded, and it is never part
+		// of the app's own document.
 		const saved = JSON.stringify(JSON.stringify(this.plugin.store[file.path] || {})).replace(/</g, '\\u003c');
-		const script = doc.createElement('script');
-		script.textContent = `(${pageBridge.toString()})(JSON.parse(${saved}));`;
-		doc.head.prepend(script);
+		const bridge = `<script>(${pageBridge.toString()})(JSON.parse(${saved}));</script>`;
+		doc.head.prepend(doc.createComment('labnote-bridge'));
+		const html = doc.documentElement.outerHTML.replace('<!--labnote-bridge-->', () => bridge);
 
-		return (doc.doctype ? '<!DOCTYPE html>\n' : '') + doc.documentElement.outerHTML;
+		return (doc.doctype ? '<!DOCTYPE html>\n' : '') + html;
 	}
 
 	// The page cannot read the vault, so copy in the images, scripts and styles
