@@ -1,0 +1,10 @@
+{
+	"id": "labnote-html-viewer",
+	"name": "Labnote HTML Viewer",
+	"version": "1.0.0",
+	"minAppVersion": "1.5.7",
+	"description": "Open HTML files from your vault with their scripts running in a sandbox, and link from them to your notes.",
+	"author": "hele211",
+	"authorUrl": "https://github.com/hele211",
+	"isDesktopOnly": true
+}
